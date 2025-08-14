@@ -1,0 +1,214 @@
+body {
+    background-color: #000;
+    color: #333;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.desktop-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><rect width="5" height="5" fill="%23666"/><rect x="5" y="5" width="5" height="5" fill="%23666"/><rect x="5" y="0" width="5" height="5" fill="%23777"/><rect x="0" y="5" width="5" height="5" fill="%23777"/></svg>');
+    background-repeat: repeat;
+}
+
+/* Menu bar styles */
+.menu-bar {
+    display: flex;
+    background-color: #e0e0e0;
+    border-bottom: 1px solid #333;
+    height: 22px;
+    align-items: center;
+    padding: 0 5px;
+    font-size: 12px;
+    position: relative;
+    z-index: 10;
+}
+
+.apple-menu {
+    margin-right: 10px;
+}
+
+.menu-items {
+    display: flex;
+}
+
+.menu-items span {
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.menu-right {
+    margin-left: auto;
+    font-size: 11px;
+}
+
+/* Desktop icons */
+.desktop-icons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 20px;
+    gap: 15px;
+    position: absolute;
+    top: 40px;
+    right: 20px;
+}
+
+.icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 70px;
+    cursor: pointer;
+}
+
+.icon-img {
+    width: 40px;
+    height: 40px;
+    background-color: #fff;
+    border: 1px solid #333;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.icon span {
+    font-size: 10px;
+    text-align: center;
+    background-color: #fff;
+    padding: 2px 4px;
+    border: 1px solid #333;
+    width: 100%;
+}
+
+/* Icon specific styles */
+.document::before {
+    content: "DOC";
+    font-size: 10px;
+}
+
+.folder::before {
+    content: "";
+    width: 20px;
+    height: 15px;
+    border: 1px solid #333;
+    background-color: #ccc;
+}
+
+.disk::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid #333;
+    background-color: #ccc;
+}
+
+.trash::before {
+    content: "🗑️";
+    font-size: 16px;
+}
+
+.love::before {
+    content: "❤️";
+    font-size: 16px;
+}
+
+/* Window styles */
+.window {
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    width: 400px;
+    background-color: #e0e0e0;
+    border: 2px solid #333;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+    z-index: 5;
+}
+
+/* Special sizing for 2048 game window */
+#game-2048-window {
+    width: 450px;
+}
+
+.window-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    background-color: #e0e0e0;
+    border-bottom: 1px solid #333;
+    cursor: move;
+}
+
+.window-title {
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.window-close {
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0 5px;
+}
+
+.window-content {
+    padding: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    background-color: #e0e0e0;
+    background-image: linear-gradient(rgba(200, 200, 200, 0.5) 1px, transparent 1px);
+    background-size: 100% 4px;
+}
+
+/* Special content sizing for 2048 game window */
+#game-2048-window .window-content {
+    max-height: 500px;
+    padding: 5px;
+}
+
+.text-content {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #000;
+}
+
+/* Selected icon style */
+.icon.selected span {
+    background-color: #000;
+    color: #fff;
+}
+
+/* Animation for page load */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.desktop-container {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Animation for window open */
+@keyframes windowOpen {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.window.active {
+    animation: windowOpen 0.2s ease-out;
+    z-index: 10;
+}

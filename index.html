@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ever</title>
+    <!-- Include all stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="desktop.css">
+    <link rel="stylesheet" href="2048.css">
+    <!-- Include all scripts -->
+    <script src="typewriter.js"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="script.js"></script>
+    <script src="2048.js"></script>
+</head>
+<body>
+    <!-- BIOS Boot Screen -->
+    <div id="bios-screen" class="bios-screen" x-data="initBiosScreen()" @keydown="handleKeydown" @click="transitionToLogin" tabindex="0">
+        <div class="bios-header">
+            <div data-typewriter="biosVersion"></div>
+            <div data-typewriter="copyright"></div>
+            <div data-typewriter="biosRelease"></div>
+        </div>
+        
+        <div class="bios-content">
+            <div data-typewriter="batteryPack"></div>
+            <div data-typewriter="memoryTest"></div>
+            <div data-typewriter="usbStatus"></div>
+        </div>
+        
+        <div class="bios-content">
+            <div data-typewriter="universe"></div>
+        </div>
+        
+        <div class="bios-footer">
+            <div>
+                <span data-typewriter="bootPrompt"></span>
+                <span x-show="showCursor" class="blink">_</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container" style="display: none;">
+        <div class="login-box">
+            <h1>Welcome Love</h1>
+            <div class="password-field">
+                <label for="password">Password:</label>
+                <input type="password" id="password">
+            </div>
+            <div class="forgot-password">
+                <a href="#">Forgot your password?</a>
+            </div>
+            <div class="login-button">
+                <button id="login-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop Screen -->
+    <div id="desktop-screen" class="desktop-container" style="display: none;">
+        <!-- Menu bar -->
+        <div class="menu-bar">
+            <div class="apple-menu">
+            </div>
+            <div class="menu-items">
+                <span>File</span>
+                <span>Edit</span>
+                <span>Special</span>
+            </div>
+            <div class="menu-right">
+                <span id="time" class="time"></span>
+            </div>
+        </div>
+        
+        <!-- Desktop icons -->
+        <div class="desktop-icons">
+            <div class="icon" data-window="document-window">
+                <div class="icon-img document"></div>
+                <span>DOCUMENT</span>
+            </div>
+            <div class="icon" data-window="folder-window">
+                <div class="icon-img folder"></div>
+                <span>FOLDER</span>
+            </div>
+            <div class="icon" data-window="disk-window">
+                <div class="icon-img disk"></div>
+                <span>DISK</span>
+            </div>
+            <div class="icon" data-window="trash-window">
+                <div class="icon-img trash"></div>
+                <span>TRASH</span>
+            </div>
+            <div class="icon" data-window="love-window">
+                <div class="icon-img love"></div>
+                <span>LOVE 2049</span>
+            </div>
+            <div class="icon" data-window="game-2048-window">
+                <div class="icon-img game-2048"></div>
+                <span>2048</span>
+            </div>
+        </div>
+        
+        <!-- Windows -->
+        <div id="document-window" class="window" style="display: none;">
+            <div class="window-header">
+                <div class="window-title">DOCUMENT.TXT</div>
+                <div class="window-close">×</div>
+            </div>
+            <div class="window-content">
+                <div class="text-content">
+                    THE EARTH IS DYING.<br>
+                    E-WASTE WON'T SAVE US.<br>
+                    BUT WE CAN SAVE OURSELVES.<br>
+                    <br>
+                    READ:<br>
+                    - HOW THE WORLD WILL LOOK IN 2049<br>
+                    - WHAT YOU CAN DO TODAY.<br>
+                    <br>
+                    DONATE:<br>
+                    - The Climate Emergency Fund provides support to individuals and organizations pressuring governments toward meaningful, immediate policy reform.<br>
+                    <br>
+                    - The Climate Justice Alliance works to address climate change through both environmental justice and economic justice efforts.<br>
+                    <br>
+                    - The Indigenous Environmental Network...
+                </div>
+            </div>
+        </div>
+        
+        <div id="folder-window" class="window" style="display: none;">
+            <div class="window-header">
+                <div class="window-title">FOLDER</div>
+                <div class="window-close">×</div>
+            </div>
+            <div class="window-content">
+                <div class="text-content">
+                    This folder contains important files for our future.
+                </div>
+            </div>
+        </div>
+        
+        <div id="disk-window" class="window" style="display: none;">
+            <div class="window-header">
+                <div class="window-title">DISK</div>
+                <div class="window-close">×</div>
+            </div>
+            <div class="window-content">
+                <div class="text-content">
+                    System disk containing critical information.
+                </div>
+            </div>
+        </div>
+        
+        <div id="trash-window" class="window" style="display: none;">
+            <div class="window-header">
+                <div class="window-title">TRASH</div>
+                <div class="window-close">×</div>
+            </div>
+            <div class="window-content">
+                <div class="text-content">
+                    Empty your trash regularly, both digital and physical.
+                </div>
+            </div>
+        </div>
+        
+        <div id="love-window" class="window" style="display: none;">
+            <div class="window-header">
+                <div class="window-title">LOVE 2049</div>
+                <div class="window-close">×</div>
+            </div>
+            <div class="window-content">
+                <div class="text-content">
+                    Love is the most powerful force in the universe.<br>
+                    It transcends time and space.<br>
+                    It will save us all.
+                </div>
+            </div>
+        </div>
+        
+        <div id="game-2048-window" class="window" style="display: none;">
+            <div class="window-header">
+                <div class="window-title">2048</div>
+                <div class="window-close">×</div>
+            </div>
+            <div class="window-content">
+                <div class="game-container">
+                    <div class="game-header">
+                        <div class="game-score-container">
+                            <div class="game-score-label">SCORE</div>
+                            <div id="game-score">0</div>
+                        </div>
+                        <div class="game-best-container">
+                            <div class="game-best-label">BEST</div>
+                            <div id="game-best">0</div>
+                        </div>
+                        <button id="game-new-game">New Game</button>
+                    </div>
+                    <div class="game-intro">
+                        Join the numbers and get to the <strong>2048 tile!</strong>
+                    </div>
+                    <div class="game-grid-container">
+                        <div class="game-grid">
+                            <!-- Grid cells will be generated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="game-message">
+                        <p></p>
+                        <div class="game-message-buttons">
+                            <button id="game-retry">Try again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Combined JavaScript -->
+    <script src="main.js"></script>
+    <script src="2048.js"></script>
+</body>
+</html>

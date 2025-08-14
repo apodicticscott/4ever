@@ -1,0 +1,133 @@
+body {
+    background-color: #000;
+    color: #333;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><rect width="5" height="5" fill="%23666"/><rect x="5" y="5" width="5" height="5" fill="%23666"/><rect x="5" y="0" width="5" height="5" fill="%23777"/><rect x="0" y="5" width="5" height="5" fill="%23777"/></svg>');
+    background-repeat: repeat;
+    padding: 20px;
+    border: 5px solid #000;
+}
+
+.login-box {
+    width: 100%;
+    padding: 20px;
+    background-color: #e0e0e0;
+    border: 2px solid #333;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    background-image: linear-gradient(rgba(200, 200, 200, 0.5) 1px, transparent 1px);
+    background-size: 100% 4px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: #000;
+    font-weight: normal;
+}
+
+.password-field {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    text-align: center;
+    color: #000;
+}
+
+input[type="password"] {
+    width: 80%;
+    padding: 5px;
+    background-color: #fff;
+    border: 1px solid #333;
+    font-family: monospace;
+    color: #000;
+}
+
+.forgot-password {
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+.forgot-password a {
+    color: #000;
+    text-decoration: underline;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    text-align: center;
+}
+
+button {
+    padding: 5px 20px;
+    background-color: #ccc;
+    border: 1px solid #333;
+    color: #000;
+    font-family: monospace;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+button:hover {
+    background-color: #ddd;
+}
+
+/* Animation for page transition */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.login-container {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Incorrect password animation */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.incorrect {
+    animation: shake 0.3s ease-in-out;
+    border-color: #333 !important;
+    background-color: #ddd !important;
+}
+
+/* Success animation */
+.login-success .login-box {
+    animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; transform: scale(0.9); }
+}
